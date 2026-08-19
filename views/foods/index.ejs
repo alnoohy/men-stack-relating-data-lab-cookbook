@@ -7,6 +7,23 @@
   </head>
   <body>
     <%- include('../partials/_navbar.ejs') %>
-    <h1>Welcome to my Pantry</h1>
+    <h1>Welcome to my Pentry</h1>
+
+    <a href="/users/<%= user._id %>/foods/new">
+      <button type="button">Add New Food Item</button>
+    </a>
+
+
+    <!--foods-->
+    <ul>
+      <% pentry.forEach((food) => { %>
+        <li>
+          <a href="/users/<%= user._id %>/foods/<%= pentry._id %>/show">
+          <%= food.name %> 
+          </a>
+        </li>
+
+      <%});%> 
+    </ul>
   </body>
 </html>

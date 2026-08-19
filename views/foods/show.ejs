@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= food.name %></title>
+  </head>
+  <body>
+    <%- include('../partials/_navbar.ejs') %>
+    
+    <h1>Food Item Details</h1>
+    
+    <% if (food) { %>
+        <p>Name: <%= food.name %></p>
+            <form action="/users/<%= user._id %>/foods/<%= food._id %>?_method=DELETE" method="POST">
+                <button type="submit">Delete</button>
+            </form>
+    <% } else { %>
+        <p>Food item not found.</p>
+    <% } %>
+  
+  <a href="/users/<%= user._id %>/foods">Back to Pantry</a>
+
+   
+  </body>
+</html>

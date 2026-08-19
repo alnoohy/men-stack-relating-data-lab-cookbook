@@ -7,9 +7,9 @@ const User = require("../models/user.js");
 
 const index = async (req, res) => {
   try {
-    const user = await User.findById(req.params.id);
+    const user = await User.findById(req.params.userId);
 
-    res.render("foods/index.ejs", { foods: user.foods });
+    res.render("foods/index.ejs", { pentry: user.pentry });
   } catch (err) {
     res.redirect("/");
   }
@@ -24,7 +24,62 @@ const addNew = async (req, res) => {
   }
 };
 
+const create = async (req, res) => {
+  const user = await User.findById(req.params.userId);
+  console.log(user);
+
+  try {
+    user.pentry.push(req.body);
+    await user.save();
+
+    res.redirect(`/users/${user._id}/foods`);
+  } catch (error) {
+    console.log(error);
+  }
+};
+
+const deleteFood = async (req, res) => {
+  try {
+    const user = await User.findById(req.params.userId);
+    user.pentry.pull(req.params.foodId);
+    await user.save();
+
+    res.redirect(`/users/${user._id}/foods`);
+  } catch (err) {
+    console.log(err);
+    res.redirect("/");
+  }
+};
+
+const show = async (req, res) => {
+  try {
+    const user = await User.findById(req.params.userId);
+    const food = user.pentry.id(req.params.foodId);
+
+    console.log(user);
+    console.log(food);
+
+    res.render("foods/show.ejs", { food });
+  } catch (error) {
+    console.log(error);
+  }
+};
+
+const edit = async (req, res) => {
+  try {
+    const user = await User.findById(req.params.userId);
+    const food = user.pentry.id(req.params.foodId);
+
+    res.redirect("foods/edit.ejs", { food });
+  } catch (error) {
+    console.log(error);
+  }
+};
+
 module.exports = {
   index,
   addNew,
+  create,
+  show,
+  deleteFood,
 };

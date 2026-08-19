@@ -38,7 +38,7 @@ app.use(addUserToViews);
 
 // PUBLIC ROUTES
 app.get("/", async (req, res) => {
-  res.render("foods/new.ejs");
+  res.render("index.ejs");
 });
 
 //Auth
@@ -58,8 +58,11 @@ app.get("/protected", async (req, res) => {
 });
 
 //Applications
-app.use("/users/:userId/foods", foodsController.index);
-app.get("/users/:id/foods/new", foodsController.addNew);
+app.get("/users/:userId/foods", foodsController.index);
+app.get("/users/:userId/foods/new", foodsController.addNew);
+app.post("/users/:userId/foods", foodsController.create);
+app.get("/users/:userId/foods/:foodId/show", foodsController.show);
+app.delete("/users/:userId/foods/:foodId", foodsController.deleteFood);
 
 app.listen(port, () => {
   console.log(`The express app is ready on port ${port}!`);
