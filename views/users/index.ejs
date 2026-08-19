@@ -1,0 +1,24 @@
+<!-- views/users/index.ejs -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Community Members</title>
+</head>
+<body>
+  <%- include('../partials/_navbar.ejs') %>
+  
+  <h1>Community Members</h1>
+  
+  <ul>
+    <% allUsers.forEach((member) => { %>
+      <li>
+        <!-- Link to the individual member's show page -->
+        <a href="/users/<%= member._id %>">
+          <%= member.username %>
+        </a>
+      </li>
+    <% }) %>
+  </ul>
+</body>
+</html>

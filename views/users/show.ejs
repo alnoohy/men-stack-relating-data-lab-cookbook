@@ -1,0 +1,26 @@
+<!-- views/users/show.ejs -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title><%= communityUser.username %>'s Pantry</title>
+</head>
+<body>
+  <%- include('../partials/_navbar.ejs') %>
+  
+  <h1><%= communityUser.username %>'s Pantry</h1>
+  
+  <ul>
+    <% if (communityUser.pentry && communityUser.pentry.length > 0) { %>
+      <% communityUser.pentry.forEach((food) => { %>
+        <!-- Read-only item (no edit or delete forms here) -->
+        <li><%= food.name %></li>
+      <% }) %>
+    <% } else { %>
+      <li>This pantry is currently empty.</li>
+    <% } %>
+  </ul>
+  
+  <a href="/users">Back to Community Members</a>
+</body>
+</html>

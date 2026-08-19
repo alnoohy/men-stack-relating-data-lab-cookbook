@@ -17,6 +17,7 @@ const addUserToViews = require("./middleware/addUserToViews");
 // CONTROLLERS
 const authCtrl = require("./controllers/authCtrl");
 const foodsController = require("./controllers/foods");
+const usersController = require("./controllers/usersCtrl");
 
 // Set the port from environment variable or default to 3000
 const port = process.env.PORT ? process.env.PORT : "3000";
@@ -61,8 +62,13 @@ app.get("/protected", async (req, res) => {
 app.get("/users/:userId/foods", foodsController.index);
 app.get("/users/:userId/foods/new", foodsController.addNew);
 app.post("/users/:userId/foods", foodsController.create);
-app.get("/users/:userId/foods/:foodId/show", foodsController.show);
+app.get("/users/:userId/foods/:foodId", foodsController.show);
 app.delete("/users/:userId/foods/:foodId", foodsController.deleteFood);
+app.get("/users/:userId/foods/:foodId/edit", foodsController.edit);
+app.put("/users/:userId/foods/:foodId", foodsController.updateFood);
+
+app.get("/users", usersController.index);
+app.get("/users/:userId", usersController.show);
 
 app.listen(port, () => {
   console.log(`The express app is ready on port ${port}!`);

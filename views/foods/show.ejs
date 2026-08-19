@@ -18,8 +18,10 @@
     <% } else { %>
         <p>Food item not found.</p>
     <% } %>
-  
-  <a href="/users/<%= user._id %>/foods">Back to Pantry</a>
+    <a href="/users/<%=user._id %>/foods/<%=food._id %>/edit">
+      <button type="button">edit <%= food.name %></button>
+    </a>
+    <a href="/users/<%= user._id %>/foods">Back to Pantry</a>
 
    
   </body>
